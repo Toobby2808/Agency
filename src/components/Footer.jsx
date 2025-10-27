@@ -192,14 +192,14 @@ const Footer = () => {
             <RiTwitterXLine size={20} />
           </a>
           <a
-            href="https://x.com"
+            href="https://linkedin.com"
             target="_blank"
             className="w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center bg-[#FFFFFF33] transition ease-out duration-300 hover:text-black hover:bg-[#f6f6f6] "
           >
             <RiLinkedinFill size={20} />
           </a>
           <a
-            href="https://x.com"
+            href="https://instagram.com"
             target="_blank"
             className="w-8 h-8 md:w-10 md:h-10 rounded-full flex items-center justify-center bg-[#FFFFFF33] transition ease-out duration-300 hover:text-black hover:bg-[#f6f6f6] "
           >

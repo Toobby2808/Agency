@@ -23,7 +23,11 @@ const Header = () => {
         <div className="max-w-6xl mx-auto nav-glass px-6 h-full flex items-center justify-between">
           {/* Logo */}
           <Link to="/" className="flex items-center gap-3">
-            <img src={Logo1} alt="Logo" className="w-[120px] cursor-pointer" />
+            <img
+              src={Logo1}
+              alt="Logo"
+              className="w-25 md:w-[120px] cursor-pointer"
+            />
           </Link>
           {/* Nav links */}
           <nav className=" hidden md:flex items-center px-8 py-2 rounded-full gap-8">
@@ -64,7 +68,7 @@ const Header = () => {
 
           {/* MOBILE_MENU */}
           {menuOpen && (
-            <div className="absolute top-10 left-0 w-full bg-white shadow-lg rounded-b-2xl md:hidden transition-all duration-300 ease-in-out -z-1">
+            <div className="absolute top-10 pt-5 left-0 w-full bg-white shadow-lg rounded-b-2xl md:hidden transition-all duration-300 ease-in-out -z-1">
               <nav className="flex flex-col items-center gap-6 py-6">
                 {navLinks.map((link) => (
                   <Link
