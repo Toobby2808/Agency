@@ -1,0 +1,262 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Forma DJR Micro";
+  src: url("./assets/font/FormaDJRMicro-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Forma DJR Micro";
+  src: url("./assets/font/FormaDJRMicro-Medium.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "Forma DJR Micro";
+  src: url("./assets/font/FormaDJRMicro-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+}
+
+@theme {
+  --font-forma: "Forma DJR Micro", sans-serif;
+}
+
+/* ----------------------------
+   Theme variables
+-----------------------------*/
+:root {
+  --brand-blue-500: #3b82f6;
+  --brand-blue-600: #2563eb;
+  --soft-blue: #f0f8ff;
+}
+
+/* Global */
+html {
+  scroll-behavior: smooth;
+}
+body {
+  @apply text-slate-800 antialiased bg-[#f6f9ff] font-forma;
+  font-family: "Forma DJR Micro", sans-serif;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* ----------------------------
+   Header glass (as before)
+-----------------------------*/
+.nav-glass {
+  background: rgb(255, 255, 255);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 0 3px 3px rgba(29, 36, 45, 0.1);
+  border-radius: 900px;
+}
+.card-glass {
+  background: linear-gradient(90deg, #eff7fe, #f0fdf4);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow: 4px 4px 16px rgb(29, 102, 237, 0.2);
+  border-radius: 12px;
+}
+
+/* ----------------------------
+   Top-corner gradient blobs
+   (LEFT and RIGHT blobs sweep inward)
+-----------------------------*/
+
+/* Container wrapper that holds both blobs (place this absolute under header) */
+.header-blobs {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 700px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.header-blob {
+  position: absolute;
+  width: 37px;
+  height: 470px;
+  background: #316cd9;
+  filter: blur(70px);
+  opacity: 0.6;
+  transform-origin: top;
+}
+
+.bg-red {
+  color: red;
+}
+
+/* left corner blob */
+.header-blob-left {
+  top: 0px;
+  left: 0px;
+  transform: rotate(-30deg);
+}
+
+/* right corner blob */
+.header-blob-right {
+  top: 0px;
+  right: 0px;
+  transform: rotate(30deg);
+}
+
+/* ----------------------------
+   Hero text gradient
+-----------------------------*/
+.text-gradient-brand {
+  background: linear-gradient(to right, #80acff, #316cd9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-gradient-green {
+  background: linear-gradient(to right, #1fbb8e, #1a9773);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.text-state {
+  background: linear-gradient(to right, #80acff, #316cd9);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ===============================
+   Premium Gradient Button
+   =============================== */
+
+/* Outer wrapper (the visible border + glow) */
+.gradient-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px; /* Fully rounded */
+  padding: 2px; /* Border thickness */
+  background: linear-gradient(90deg, #80acff, #316cd9); /* Border gradient */
+  cursor: pointer;
+  transition: all 0.4s ease;
+  background-origin: border-box;
+  box-shadow: 0 12px 12px rgba(29, 102, 237, 0.2); /* Default soft blue glow */
+}
+
+/* On hover: stronger glow */
+.gradient-btn:hover {
+  box-shadow: 0 16px 16px rgba(29, 102, 237, 0.2);
+}
+
+/* Inner content area */
+.gradient-btn-inner {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.75rem 1.5rem;
+  border-radius: 9999px;
+  background: transparent;
+  transition: all 0.4s ease;
+}
+
+/* Hover state: gradient background with 25% opacity */
+.gradient-btn:hover .gradient-btn-inner {
+  background: linear-gradient(
+    to bottom,
+    rgba(128, 202, 255, 0.25),
+    rgba(49, 108, 217, 0.25)
+  );
+}
+
+/* Text gradient (matches border colors) */
+.gradient-btn-text {
+  font-weight: 600;
+  background: linear-gradient(90deg, #80acff, #316cd9);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  transition: all 0.3s ease;
+}
+
+.card-hover {
+  transition: 0.3 ease-out;
+}
+
+.card-hover:hover {
+  box-shadow: -8px 8px 12px rgba(29, 102, 237, 0.15),
+    8px -8px 12px rgba(29, 102, 237, 0.15);
+}
+
+.btn1 {
+  width: 240px;
+  border: 2px solid #316cd9;
+  background: #fff;
+  border-radius: 999px;
+  padding: 0.75rem 1.5rem;
+  box-shadow: 0 12px 12px rgba(29, 102, 237, 0.2);
+  color: #316cd9;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s ease-in-out;
+}
+
+.btn1:hover {
+  background: linear-gradient(
+    to bottom,
+    rgba(128, 202, 255, 0.25),
+    rgba(49, 108, 217, 0.25)
+  );
+  box-shadow: 0 16px 16px rgba(29, 102, 237, 0.2);
+}
+
+/* Optional icon style */
+.btn-icon {
+  width: 20px;
+  height: 20px;
+  object-fit: contain;
+}
+
+/* ----------------------------
+   Framer / Reveal helpers (unchanged)
+-----------------------------*/
+.reveal {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@media (max-width: 640px) {
+  .header-blob {
+    position: absolute;
+    width: 15px;
+    height: 300px;
+    background: #316cd9;
+    filter: blur(40px);
+    opacity: 0.3;
+    transform-origin: top;
+  }
+
+  .header-blob-left {
+    transform: rotate(-20deg);
+  }
+
+  /* right corner blob */
+  .header-blob-right {
+    transform: rotate(20deg);
+  }
+}
